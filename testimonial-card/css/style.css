@@ -29,35 +29,3 @@ body {
   color: #000;
   font-weight: bold;
 }
-
-#body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-#card-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px;
-}
-
-.card-header-container {
-  display: flex;
-  flex-direction: row;
-  gap: 16px;
-}
-
-.card-header-text {
-  display: flex;
-  flex-direction: column;
-}
