@@ -1,0 +1,55 @@
+name: Deploy Specific Project to GitHub Pages
+
+on:
+  push:
+    branches: ["pages"]
+    # Only trigger when changes happen inside your specific project folder
+    paths:
+      - 'testimonial-card/**'
+      - '.github/workflows/deploy-pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    
+    # Sets the working directory for all steps below to your project subfolder
+    defaults:
+      run:
+        working-directory: ./testimonial-card
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # --- SKIP THIS BLOCK IF USING PLAIN HTML/CSS/JS ---
+      # - name: Setup Node.js
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '20'
+      #     cache: 'npm'
+      #     cache-dependency-path: 'my-project/package-lock.json'
+
+      # - name: Install dependencies and build
+      #   run: |
+      #     npm ci
+      #     npm run build
+      # --------------------------------------------------
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Point this to your build output folder (e.g., my-project/dist or my-project/build)
+          # If using plain HTML/CSS/JS, just use 'my-project'
+          path: 'testimonial-card'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
